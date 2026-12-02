@@ -9,6 +9,7 @@
 | 1 | Linux Introduction. Основні команди ОС Linux | [Lab1](Lab1) |
 | 2 | Дослідження засобів канального рівня моделі OSI. Протокол ARP | [Lab2](Lab2) |
 | 3 | Дослідження засобів мережного рівня моделі OSI. Статичне та динамічне налаштування IP адресації (DHCP) | [Lab3](Lab3) |
+| 4 | Служби DNS та NAT. Підходи до траблшутінгу мережі | [Lab4](Lab4) |
 
 ## Lab1
 
@@ -50,5 +51,24 @@ sudo ./network_teardown.sh
 cd Lab3/src
 sudo ./network_setup.sh
 sudo python3 dhcp_tests.py          # або: sudo python3 dhcp_tests.py dr01
+sudo ./network_teardown.sh
+```
+
+## Lab4
+
+- `ЛР4_Гомберг_ІО-35.docx` – звіт (DHCP/NAT Test Plan, тест-кейси TC-01 – TC-08, звіти про дефекти DR-01 – DR-04)
+- `src/network_setup.sh` – стенд PC1 (маршрутизатор з NAT, DHCP-сервер) – комутатор – PC2
+- `src/pc_shell.sh` – термінал на PC2
+- `src/nat_tests.py` – автоматизовані тест-кейси DHCP/NAT для еталонної та дефектних конфігурацій
+- `configs/` – еталонний `dhcpd.conf`, дефектний `dr03_wrong_dns.conf`
+- `captures/` – файли захоплення трафіку (eth1 і eth0) для кожного сценарію
+- `test_results.txt` – результат запуску автотестів
+
+Запуск (Ubuntu, потрібні isc-dhcp-server, isc-dhcp-client, iptables, conntrack, tshark):
+
+```bash
+cd Lab4/src
+sudo ./network_setup.sh
+sudo python3 nat_tests.py          # або: sudo python3 nat_tests.py dr02
 sudo ./network_teardown.sh
 ```
