@@ -1,0 +1,13 @@
+-----------------------------------------------------------
+Server listening on 5201 (test #1)
+-----------------------------------------------------------
+Accepted connection from 10.0.0.1, port 53122
+[  5] local 10.0.0.2 port 5201 connected to 10.0.0.1 port 53136
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec   875 MBytes  7.33 Gbits/sec                  
+[  5]   1.00-2.00   sec   909 MBytes  7.63 Gbits/sec                  
+[  5]   2.00-3.00   sec   903 MBytes  7.58 Gbits/sec                  
+[  5]   3.00-3.00   sec   640 KBytes  5.43 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-3.00   sec  2.63 GBytes  7.51 Gbits/sec                  receiver

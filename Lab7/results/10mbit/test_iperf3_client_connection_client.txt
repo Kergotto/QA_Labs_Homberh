@@ -1,0 +1,13 @@
+$ iperf3 -c 10.0.0.2 -t 3 -i 1
+Connecting to host 10.0.0.2, port 5201
+[  5] local 10.0.0.1 port 50726 connected to 10.0.0.2 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  1.88 MBytes  15.7 Mbits/sec    2   73.5 KBytes       
+[  5]   1.00-2.00   sec  1.25 MBytes  10.5 Mbits/sec    0   97.6 KBytes       
+[  5]   2.00-3.00   sec   896 KBytes  7.33 Mbits/sec    0    113 KBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-3.00   sec  4.00 MBytes  11.2 Mbits/sec    2             sender
+[  5]   0.00-3.04   sec  3.50 MBytes  9.65 Mbits/sec                  receiver
+
+iperf Done.

@@ -12,6 +12,7 @@
 | 4 | Служби DNS та NAT. Підходи до траблшутінгу мережі | [Lab4](Lab4) |
 | 5 | Тестування навантаження комп'ютерної мережі (TCP, UDP, iperf) | [Lab5](Lab5) |
 | 6 | Інкапсуляція та декапсуляція на прикладі протоколу HTTP (модель OSI) | [Lab6](Lab6) |
+| 7 | Основи використання фреймворку Pytest для автоматизації тестування (iperf3, subprocess, paramiko) | [Lab7](Lab7) |
 
 ## Lab1
 
@@ -115,5 +116,29 @@ sudo ./network_teardown.sh
 cd Lab6/src
 sudo ./network_setup.sh
 sudo python3 encap_tests.py
+sudo ./network_teardown.sh
+```
+
+## Lab7
+
+- `ЛР7_Гомберг_ІО-35.docx` – звіт (тест-кейси TC-01 – TC-03, матриця позитивних і негативних прогонів, звіти про дефекти DR-01 – DR-04)
+- `src/network_setup.sh` – стенд PC1 (pytest, iperf3-клієнт) – канал 100 Мбіт/с – SRV (iperf3-сервер, SSH)
+- `src/link.sh` – швидкість каналу, блокування порту 5201 для негативних сценаріїв
+- `src/iperf_client.py` – частина 1: функція client() на subprocess і фільтр інтервалів
+- `src/parser.py` – парсер виводу iperf3 (одиниці зведено до МБайт і Мбіт/с)
+- `src/conftest.py` – фікстури server (paramiko, SSH) і client (subprocess), опції порогів
+- `src/iperf_test.py`, `src/test_parser.py` – тести pytest
+- `src/manual_template.py`, `src/manual_snippet.py` – шаблони з методичних вказівок для відтворення DR-02 – DR-04
+- `results/` – збережений вивід клієнта і сервера для кожного прогону
+- `test_results.txt` – протокол прогону pytest
+
+Запуск (Ubuntu, потрібні iperf3, openssh-server; pytest і paramiko – у venv):
+
+```bash
+cd Lab7/src
+sudo ./network_setup.sh
+python3 -m venv ~/.venvs/lab7 && source ~/.venvs/lab7/bin/activate && pip install -U pytest paramiko
+pytest -v                                   # пороги: --min-transfer 2 --min-bitrate 20
+sudo ./link.sh rate 10mbit && pytest -v     # негативний сценарій
 sudo ./network_teardown.sh
 ```

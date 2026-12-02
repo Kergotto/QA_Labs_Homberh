@@ -1,0 +1,2 @@
+$ iperf3 -c 10.0.0.2 -t 3 -i 1
+iperf3: error - unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Connection refused

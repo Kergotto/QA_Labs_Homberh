@@ -1,0 +1,57 @@
+$ pytest -v -rA --tag final   (канал 100 Мбіт/с, 2026-12-02 17:25)
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/kyrylo/.venvs/lab7/bin/python3
+rootdir: /mnt/c/Users/Кирил/PycharmProjects/QA_Labs_Homberh/Lab7/src
+configfile: pytest.ini
+collecting ... collected 8 items
+
+iperf_test.py::TestSuite::test_iperf3_client_connection PASSED           [ 12%]
+iperf_test.py::TestSuite::test_iperf3_udp_loss PASSED                    [ 25%]
+test_parser.py::test_intervals_without_summary PASSED                    [ 37%]
+test_parser.py::test_gbits_converted_to_mbits PASSED                     [ 50%]
+test_parser.py::test_kbytes_converted_to_mbytes PASSED                   [ 62%]
+test_parser.py::test_receiver_side_without_retr_cwnd PASSED              [ 75%]
+test_parser.py::test_udp_summary PASSED                                  [ 87%]
+test_parser.py::test_error_output_gives_nothing PASSED                   [100%]
+
+==================================== PASSES ====================================
+___________________ TestSuite.test_iperf3_client_connection ____________________
+----------------------------- Captured stdout call -----------------------------
+    > Received from fixture client is: Connecting to host 10.0.0.2, port 5201
+[  5] local 10.0.0.1 port 49500 connected to 10.0.0.2 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  12.2 MBytes   103 Mbits/sec    0    180 KBytes       
+[  5]   1.00-2.00   sec  11.6 MBytes  97.6 Mbits/sec    0    189 KBytes       
+[  5]   2.00-3.00   sec  11.1 MBytes  93.2 Mbits/sec    0    189 KBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-3.00   sec  35.0 MBytes  97.8 Mbits/sec    0             sender
+[  5]   0.00-3.01   sec  34.4 MBytes  95.7 Mbits/sec                  receiver
+
+iperf Done.
+
+________________________ TestSuite.test_iperf3_udp_loss ________________________
+----------------------------- Captured stdout call -----------------------------
+    > Received from fixture udp_client is: Connecting to host 10.0.0.2, port 5201
+[  5] local 10.0.0.1 port 33267 connected to 10.0.0.2 port 5201
+[ ID] Interval           Transfer     Bitrate         Total Datagrams
+[  5]   0.00-1.00   sec  1.19 MBytes  10.0 Mbits/sec  863  
+[  5]   1.00-2.00   sec  1.19 MBytes  10.0 Mbits/sec  863  
+[  5]   2.00-3.00   sec  1.19 MBytes  10.0 Mbits/sec  864  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-3.00   sec  3.58 MBytes  10.0 Mbits/sec  0.000 ms  0/2590 (0%)  sender
+[  5]   0.00-3.00   sec  3.58 MBytes  10.0 Mbits/sec  0.011 ms  0/2590 (0%)  receiver
+
+iperf Done.
+
+=========================== short test summary info ============================
+PASSED iperf_test.py::TestSuite::test_iperf3_client_connection
+PASSED iperf_test.py::TestSuite::test_iperf3_udp_loss
+PASSED test_parser.py::test_intervals_without_summary
+PASSED test_parser.py::test_gbits_converted_to_mbits
+PASSED test_parser.py::test_kbytes_converted_to_mbytes
+PASSED test_parser.py::test_receiver_side_without_retr_cwnd
+PASSED test_parser.py::test_udp_summary
+PASSED test_parser.py::test_error_output_gives_nothing
+============================== 8 passed in 6.84s ===============================
