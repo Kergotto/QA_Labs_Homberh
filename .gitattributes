@@ -5,3 +5,4 @@ pcrc text eol=lf
 *.docx binary
 *.png binary
 *.pcapng binary
+*.conf text eol=lf

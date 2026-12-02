@@ -1,0 +1,135 @@
+=== Еталонна конфігурація (dhcpd.conf) ===
+[TC-01] Отримання IP-адреси за DHCP (DORA): PASS
+    + DHCP-сервер запустився
+    + обмін Discover/Offer/Request/ACK з одним xid (4 з 4 типів)
+    + dhclient отримав адресу: 10.0.0.10/8
+    + адреса з діапазону 10.0.0.10-10.0.0.20
+[TC-02] Мережеві параметри клієнта: PASS
+    + маска /8 (очікується /8)
+    + шлюз за замовчуванням: 10.0.0.1 (очікується 10.0.0.1)
+    + resolv.conf: домен і DNS-сервери з DHCP
+    + час оренди в ACK: 600 с
+[TC-03] Запис оренди в dhcpd.leases: PASS
+    + є запис lease 10.0.0.10
+    + MAC клієнта 6e:85:62:56:8d:69
+    + binding state active, client-hostname "pc2"
+[TC-04] Доступ до шлюзу і зовнішньої мережі: PASS
+    + ping 10.0.0.1: втрати 0%
+    + ping 8.8.8.8: втрати 0%
+[TC-05] Звільнення адреси (DHCPRELEASE): PASS
+    + клієнт надіслав DHCPRELEASE
+    + на сервері binding state free (очікується free)
+    + адресу з інтерфейсу клієнта знято
+[TC-06] Єдиний DHCP-сервер у мережі: PASS
+    + OFFER надходять від: 10.0.0.1
+    + повторні отримання адреси (4): 10.0.0.10, 10.0.0.10, 10.0.0.10, 10.0.0.10
+
+=== DR-01 Хибний маршрутизатор (варіант 0) (dr01_wrong_router.conf) ===
+[TC-01] Отримання IP-адреси за DHCP (DORA): PASS
+    + DHCP-сервер запустився
+    + обмін Discover/Offer/Request/ACK з одним xid (4 з 4 типів)
+    + dhclient отримав адресу: 10.0.0.10/8
+    + адреса з діапазону 10.0.0.10-10.0.0.20
+[TC-02] Мережеві параметри клієнта: FAIL
+    + маска /8 (очікується /8)
+    - шлюз за замовчуванням: 10.0.0.100 (очікується 10.0.0.1)
+    + resolv.conf: домен і DNS-сервери з DHCP
+    + час оренди в ACK: 600 с
+[TC-03] Запис оренди в dhcpd.leases: PASS
+    + є запис lease 10.0.0.10
+    + MAC клієнта 6e:85:62:56:8d:69
+    + binding state active, client-hostname "pc2"
+[TC-04] Доступ до шлюзу і зовнішньої мережі: FAIL
+    + ping 10.0.0.1: втрати 0%
+    - ping 8.8.8.8: втрати 100%
+[TC-05] Звільнення адреси (DHCPRELEASE): PASS
+    + клієнт надіслав DHCPRELEASE
+    + на сервері binding state free (очікується free)
+    + адресу з інтерфейсу клієнта знято
+[TC-06] Єдиний DHCP-сервер у мережі: PASS
+    + OFFER надходять від: 10.0.0.1
+    + повторні отримання адреси (4): 10.0.0.10, 10.0.0.10, 10.0.0.10, 10.0.0.10
+
+=== DR-02 Хибна маска мережі (dr02_wrong_mask.conf) ===
+[TC-01] Отримання IP-адреси за DHCP (DORA): PASS
+    + DHCP-сервер запустився
+    + обмін Discover/Offer/Request/ACK з одним xid (4 з 4 типів)
+    + dhclient отримав адресу: 10.0.0.10/30
+    + адреса з діапазону 10.0.0.10-10.0.0.20
+[TC-02] Мережеві параметри клієнта: FAIL
+    - маска /30 (очікується /8)
+    - шлюз за замовчуванням: None (очікується 10.0.0.1)
+    + resolv.conf: домен і DNS-сервери з DHCP
+    + час оренди в ACK: 600 с
+[TC-03] Запис оренди в dhcpd.leases: PASS
+    + є запис lease 10.0.0.10
+    + MAC клієнта 6e:85:62:56:8d:69
+    + binding state active, client-hostname "pc2"
+[TC-04] Доступ до шлюзу і зовнішньої мережі: FAIL
+    - ping 10.0.0.1: втрати 100%
+    - ping 8.8.8.8: втрати 100%
+[TC-05] Звільнення адреси (DHCPRELEASE): FAIL
+    - клієнт надіслав DHCPRELEASE
+    - на сервері binding state active (очікується free)
+    + адресу з інтерфейсу клієнта знято
+[TC-06] Єдиний DHCP-сервер у мережі: PASS
+    + OFFER надходять від: 10.0.0.1
+    + повторні отримання адреси (4): 10.0.0.10, 10.0.0.10, 10.0.0.10, 10.0.0.10
+
+=== DR-03 Не вказано діапазон адрес (dr03_no_range.conf) ===
+[TC-01] Отримання IP-адреси за DHCP (DORA): FAIL
+    + DHCP-сервер запустився
+    - обмін Discover/Offer/Request/ACK з одним xid (1 з 4 типів)
+    - dhclient отримав адресу: немає
+    - адреса з діапазону 10.0.0.10-10.0.0.20
+[TC-02] Мережеві параметри клієнта: BLOCKED
+[TC-03] Запис оренди в dhcpd.leases: BLOCKED
+[TC-04] Доступ до шлюзу і зовнішньої мережі: BLOCKED
+[TC-05] Звільнення адреси (DHCPRELEASE): BLOCKED
+[TC-06] Єдиний DHCP-сервер у мережі: BLOCKED
+
+=== DR-04 Синтаксична помилка в dhcpd.conf (dr04_syntax_error.conf) ===
+[TC-01] Отримання IP-адреси за DHCP (DORA): FAIL
+    - DHCP-сервер запустився (помилка: dr04_syntax_error.conf line 6: semicolon expected.)
+    - обмін Discover/Offer/Request/ACK з одним xid (1 з 4 типів)
+    - dhclient отримав адресу: немає
+    - адреса з діапазону 10.0.0.10-10.0.0.20
+[TC-02] Мережеві параметри клієнта: BLOCKED
+[TC-03] Запис оренди в dhcpd.leases: BLOCKED
+[TC-04] Доступ до шлюзу і зовнішньої мережі: BLOCKED
+[TC-05] Звільнення адреси (DHCPRELEASE): BLOCKED
+[TC-06] Єдиний DHCP-сервер у мережі: BLOCKED
+
+=== DR-05 Другий DHCP-сервер у мережі (dhcpd.conf) ===
+[TC-01] Отримання IP-адреси за DHCP (DORA): FAIL
+    + DHCP-сервер запустився
+    + обмін Discover/Offer/Request/ACK з одним xid (4 з 4 типів)
+    + dhclient отримав адресу: 192.168.1.50/24
+    - адреса з діапазону 10.0.0.10-10.0.0.20
+[TC-02] Мережеві параметри клієнта: FAIL
+    - маска /24 (очікується /8)
+    - шлюз за замовчуванням: 192.168.1.1 (очікується 10.0.0.1)
+    + resolv.conf: домен і DNS-сервери з DHCP
+    + час оренди в ACK: 600 с
+[TC-03] Запис оренди в dhcpd.leases: FAIL
+    - є запис lease 192.168.1.50
+    - MAC клієнта 6e:85:62:56:8d:69
+    - binding state active, client-hostname "pc2"
+[TC-04] Доступ до шлюзу і зовнішньої мережі: FAIL
+    - ping 10.0.0.1: втрати 100%
+    - ping 8.8.8.8: втрати 100%
+[TC-05] Звільнення адреси (DHCPRELEASE): FAIL
+    + клієнт надіслав DHCPRELEASE
+    - на сервері binding state None (очікується free)
+    + адресу з інтерфейсу клієнта знято
+[TC-06] Єдиний DHCP-сервер у мережі: FAIL
+    - OFFER надходять від: 10.0.0.1, 192.168.1.1
+    - повторні отримання адреси (4): 192.168.1.50, 192.168.1.50, 192.168.1.50, 192.168.1.50
+
+Підсумок          TC-01   TC-02   TC-03   TC-04   TC-05   TC-06
+reference          PASS    PASS    PASS    PASS    PASS    PASS
+dr01               PASS    FAIL    PASS    FAIL    PASS    PASS
+dr02               PASS    FAIL    PASS    FAIL    FAIL    PASS
+dr03               FAIL BLOCKED BLOCKED BLOCKED BLOCKED BLOCKED
+dr04               FAIL BLOCKED BLOCKED BLOCKED BLOCKED BLOCKED
+dr05               FAIL    FAIL    FAIL    FAIL    FAIL    FAIL
