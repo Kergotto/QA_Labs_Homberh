@@ -11,6 +11,7 @@
 | 3 | Дослідження засобів мережного рівня моделі OSI. Статичне та динамічне налаштування IP адресації (DHCP) | [Lab3](Lab3) |
 | 4 | Служби DNS та NAT. Підходи до траблшутінгу мережі | [Lab4](Lab4) |
 | 5 | Тестування навантаження комп'ютерної мережі (TCP, UDP, iperf) | [Lab5](Lab5) |
+| 6 | Інкапсуляція та декапсуляція на прикладі протоколу HTTP (модель OSI) | [Lab6](Lab6) |
 
 ## Lab1
 
@@ -93,5 +94,26 @@ sudo ./network_teardown.sh
 cd Lab5/src
 sudo ./network_setup.sh
 sudo python3 load_tests.py fifo fq_codel
+sudo ./network_teardown.sh
+```
+
+## Lab6
+
+- `ЛР6_Гомберг_ІО-35.docx` – звіт (розподіл стеку OSI для сеансів HTTP і FTP, тест-кейси TC-01 – TC-10, звіти про дефекти DR-01 – DR-04)
+- `src/network_setup.sh` – стенд PC2 – комутатор – PC1 (DHCP-сервер, маршрутизатор з NAT) – роутер RTR 192.168.1.1
+- `src/router_server.py` – сервіси роутера: веб-інтерфейс з автентифікацією Basic і FTP-сервер
+- `src/pc_shell.sh` – термінал на PC2 / RTR
+- `src/nat_compare.sh` – порівняння заголовків одного запиту до і після маршрутизатора PC1
+- `src/encap_tests.py` – автоматизовані тест-кейси (tshark + Python)
+- `configs/dhcpd.conf` – конфігурація DHCP-сервера
+- `captures/` – файли захоплення трафіку (pcapng)
+- `test_results.txt` – результат запуску автотестів
+
+Запуск (Ubuntu, потрібні isc-dhcp-server, isc-dhcp-client, tshark, curl, python3-pyftpdlib):
+
+```bash
+cd Lab6/src
+sudo ./network_setup.sh
+sudo python3 encap_tests.py
 sudo ./network_teardown.sh
 ```

@@ -1,0 +1,55 @@
+[TC-01] Сеанс DHCP: DORA і поля заголовків: PASS
+    + послідовність: Discover -> Offer -> Request -> ACK
+    + Transaction ID однаковий: 0x771e6d37
+    + Discover: MAC ff:ff:ff:ff:ff:ff, IP 0.0.0.0 -> 255.255.255.255 (широкомовний)
+    + Discover: UDP 68 -> 67
+    + Discover: апаратна адреса клієнта d6:3c:f9:b0:c6:e1 = MAC PC2
+    + Offer: Your IP 10.0.0.10 з пулу
+    + Request: опція 50 = 10.0.0.10
+    + ACK: адреса 10.0.0.10 підтверджена
+[TC-02] Параметри мережі PC2 після DHCP: PASS
+    + адреса PC2: 10.0.0.10/8
+    + маска 255.0.0.0
+    + route -n: шлюз за замовчуванням 10.0.0.1
+[TC-03] ARP і ping PC1 -> PC2: PASS
+    + ping 10.0.0.10: втрати 0%
+    + ARP-запит Who has 10.0.0.10? Tell 10.0.0.1
+    + ARP-відповідь: 10.0.0.10 is at d6:3c:f9:b0:c6:e1
+[TC-04] Скорочений сеанс DHCP (INIT-REBOOT): PASS
+    + запис є в обох dhcpd.leases і dhclient.leases: Request -> ACK
+    + запис лише в dhcpd.leases сервера: Discover -> Offer -> Request -> ACK
+[TC-05] Журнал dhclient -v відповідає трафіку: FAIL
+    + DHCPDISCOVER: у журналі xid=0x771e6d37, у кадрі 0x771e6d37
+    - DHCPREQUEST: у журналі xid=0x376d1e77, у кадрі 0x771e6d37
+    + DHCPACK: у журналі xid=0x771e6d37, у кадрі 0x771e6d37
+[TC-06] Інкапсуляція HTTP-запиту (PC2): PASS
+    + стек кадру: eth:ethertype:ip:tcp:http
+    + заголовок Ethernet: 14 Б
+    + заголовок IPv4: 20 Б
+    + заголовок TCP: 32 Б (20 + опції)
+    + 14 + 20 + 32 + 113 (HTTP) = 179 = довжина кадру 179
+    + SYN, SYN-ACK, ACK перед GET (транспортний рівень встановлює з'єднання)
+    + з'єднання закрито FIN з обох боків
+    + відповідь сервера: 200
+[TC-07] Автентифікація веб-інтерфейсу роутера: PASS
+    + без облікових даних: 401 + WWW-Authenticate
+    + хибний пароль: 401
+    + правильні облікові дані: сторінка стану роутера
+[TC-08] Деінкапсуляція і повторна інкапсуляція на PC1 (маршрутизатор, NAT): PASS
+    + LAN: MAC d6:3c:f9:b0:c6:e1 -> 66:d3:18:69:c7:d0 (PC2 -> PC1)
+    + бік роутера: MAC 16:f3:56:4c:15:77 -> 06:d2:44:b0:7d:47 (новий кадр)
+    + IP джерела: 10.0.0.10 -> 192.168.1.2 (NAT)
+    + TTL: 64 -> 63
+    + контрольні суми IP і TCP коректні в обох кадрах
+    + дані HTTP без змін (113 Б)
+[TC-09] Сеанс FTP: керуюче з'єднання і з'єднання даних: PASS
+    + MD5 завантаженого файлу збігається з оригіналом (1400 Б)
+    + одне керуюче з'єднання (порт 21) на весь сеанс: 1
+    + окреме з'єднання даних на LIST і RETR: порти 50004, 50003
+    + команди: USER PASS PWD EPSV TYPE LIST EPSV TYPE SIZE RETR QUIT
+    + 230 Login successful, 226 Transfer complete x2
+[TC-10] Облікові дані не передаються відкритим текстом: FAIL
+    - HTTP: заголовок Authorization: Basic YWRtaW46YWRtaW4= = «admin:admin»
+    - FTP: команда PASS qa2026
+
+Підсумок: TC-01 PASS, TC-02 PASS, TC-03 PASS, TC-04 PASS, TC-05 FAIL, TC-06 PASS, TC-07 PASS, TC-08 PASS, TC-09 PASS, TC-10 FAIL
