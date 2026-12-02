@@ -1,0 +1,84 @@
+    1  uname -a
+    2  sudo apt update
+    3  cat /etc/apt/sources.list
+    4  sudo apt install vim
+    5  cd ~
+    6  cd Downloads
+    7  man ls
+    8  ls -la
+    9  dpkg -i sl_5.02-1_amd64.deb
+   10  sudo dpkg -i sl_5.02-1_amd64.deb
+   11  cd /
+   12  sudo su
+   13  echo hi all
+   14  echo $PWD hi all here!
+   15  cd ~
+   16  touch hi.sh
+   17  echo $PATH
+   18  vi hi.sh
+   19  ./hi.sh
+   20  chmod a+x hi.sh
+   21  chmod 777 hi.sh
+   22  ./hi.sh
+   23  ./hi.sh Ukraine
+   24  mkdir scripts Documents
+   25  cp hi.sh scripts/
+   26  cp scripts Documents/
+   27  cp -r scripts Documents/
+   28  cd scripts
+   29  mv hi.sh ..
+   30  cd ..
+   31  rm Documents/scripts
+   32  rm -r Documents/scripts
+   33  cd /bin
+   34  ls -l
+   35  cd ../..
+   36  cd ~
+   37  tar -cvf scripts.tar scripts
+   38  cat hi.sh
+   39  cat /var/log/apt/history.log
+   40  tail -n 20 /var/log/apt/history.log
+   41  less /var/log/apt/history.log
+   42  cd /
+   43  find . -xdev -name dhcp 2>/dev/null
+   44  find . -xdev -name "*dhcp*" 2>/dev/null
+   45  find . -xdev -name "*dhcp*" 2>/dev/null | grep -i --color=always dhcp
+   46  find . -xdev -name "*dhcp*" 2>/dev/null | grep -i --color=always etc
+   47  ping -c 4 google.com
+   48  ping google.com > ~/ping.log &
+   49  sudo ping google.com > /dev/null &
+   50  vlc &
+   51  ls -l
+   52  cd /bin
+   53  ls
+   54  echo $PATH
+   55  set
+   56  whoami
+   57  cd /etc/
+   58  ls
+   59  cd ..
+   60  cd lib
+   61  ls
+   62  dmesg
+   63  sudo dmesg
+   64  ls /dev
+   65  sudo dmesg -C
+   66  dmesg
+   67  df -h
+   68  cd /home
+   69  ls -l
+   70  lsmod
+   71  cd /proc
+   72  cat cpuinfo
+   73  echo 1 > /proc/sys/net/ipv4/ip_forward
+   74  sudo echo 1 > /proc/sys/net/ipv4/ip_forward
+   75  sudo su
+   76  cd ~
+   77  echo vika > 1.txt
+   78  cat 1.txt
+   79  echo vasya > 2.txt
+   80  cat 2.txt
+   81  diff 1.txt 2.txt
+   82  history
+   83  lspci
+   84  history > history.txt

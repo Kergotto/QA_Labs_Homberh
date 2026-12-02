@@ -1,0 +1,8 @@
+    1  fg
+    2  ps aux | grep ping
+    3  kill 1544
+    4  ps aux | grep ping
+    5  kill 1557
+    6  sudo kill -9 1557
+    7  sudo killall vlc
+    8  history > ~/history_terminal2.txt

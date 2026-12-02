@@ -1,0 +1,7 @@
+*.sh text eol=lf
+*.py text eol=lf
+pcrc text eol=lf
+*.txt text eol=lf
+*.docx binary
+*.png binary
+*.pcapng binary
