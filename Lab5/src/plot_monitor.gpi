@@ -1,0 +1,38 @@
+#!/usr/bin/gnuplot
+# Графіки моніторингу PC1 (monitor.py) під час UDP-навантаження великими і малими датаграмами
+set datafile separator ","
+set terminal pngcairo size 1200,700 font "DejaVu Sans,11"
+set output "monitor.png"
+set multiplot layout 2,2
+set grid
+set key top right
+set xlabel "Час, с"
+
+set title "65000 Б, -b 70G: CPU"
+set ylabel "%"
+set yrange [0:100]
+plot "udp_big.csv" using 1:2 every ::1 with lines lw 2 title "CPU (усі ядра)", \
+     "" using 1:3 every ::1 with lines lw 2 title "softirq"
+set title "65000 Б, -b 70G: пам'ять"
+set key bottom right
+set ylabel "МБ"
+set yrange [0:*]
+set y2label "КБ"
+set y2tics
+set y2range [0:*]
+plot "udp_big.csv" using 1:4 every ::1 with lines lw 2 title "RAM зайнято, МБ", \
+     "" using 1:5 every ::1 axes x1y2 with lines lw 2 title "збирання фрагментів, КБ"
+unset y2label
+unset y2tics
+set key top right
+
+set title "1000 Б, -b 3G: CPU"
+set ylabel "%"
+set yrange [0:100]
+plot "udp_small.csv" using 1:2 every ::1 with lines lw 2 title "CPU (усі ядра)", \
+     "" using 1:3 every ::1 with lines lw 2 title "softirq"
+set title "1000 Б, -b 3G: втрати на сервері"
+set ylabel "датаграм"
+set yrange [0:*]
+plot "udp_small.csv" using 1:7 every ::1 with lines lw 2 title "переповнення буфера сокета (сумарно)"
+unset multiplot

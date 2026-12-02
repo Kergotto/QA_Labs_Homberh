@@ -10,6 +10,7 @@
 | 2 | Дослідження засобів канального рівня моделі OSI. Протокол ARP | [Lab2](Lab2) |
 | 3 | Дослідження засобів мережного рівня моделі OSI. Статичне та динамічне налаштування IP адресації (DHCP) | [Lab3](Lab3) |
 | 4 | Служби DNS та NAT. Підходи до траблшутінгу мережі | [Lab4](Lab4) |
+| 5 | Тестування навантаження комп'ютерної мережі (TCP, UDP, iperf) | [Lab5](Lab5) |
 
 ## Lab1
 
@@ -70,5 +71,27 @@ sudo ./network_teardown.sh
 cd Lab4/src
 sudo ./network_setup.sh
 sudo python3 nat_tests.py          # або: sudo python3 nat_tests.py dr02
+sudo ./network_teardown.sh
+```
+
+## Lab5
+
+- `ЛР5_Гомберг_ІО-35.docx` – звіт (Load Test Plan, тест-кейси TC-01 – TC-07, звіти про дефекти DR-01 – DR-04)
+- `src/network_setup.sh` – стенд PC1 (iperf-сервер, шлюз) – комутатор з портами 100 Мбіт/с – PC2 (iperf-клієнт), PC3
+- `src/pc_shell.sh` – термінал на PC2 / PC3
+- `src/bashTCP`, `src/plotTCP.gpi` – MTBF-тест і графік з методичних вказівок (без змін)
+- `src/plotTCP_fixed.gpi` – графік, виправлений для iperf 2.1.x (DR-01)
+- `src/mtbf.py` – аналіз тривалого TCP-тесту: відмови і MTBF
+- `src/monitor.py`, `src/plot_monitor.gpi` – моніторинг CPU/RAM/IP-фрагментів PC1 під час навантаження і графіки
+- `src/load_tests.py` – автоматизовані тест-кейси навантаження (черга комутатора FIFO і fq_codel)
+- `results/` – виводи iperf і CSV моніторингу
+- `test_results.txt` – результат запуску автотестів
+
+Запуск (Ubuntu, потрібні iperf (2.1.x), gnuplot, ethtool):
+
+```bash
+cd Lab5/src
+sudo ./network_setup.sh
+sudo python3 load_tests.py fifo fq_codel
 sudo ./network_teardown.sh
 ```

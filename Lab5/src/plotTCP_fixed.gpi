@@ -1,0 +1,27 @@
+#!/usr/bin/gnuplot -persist
+# Виправлений plotTCP.gpi (DR-01): формат iperf 2.1.x, одиниці Kbits/Mbits/Gbits,
+# вісь X - реальний час, підсумковий рядок і неповний останній інтервал не малюються.
+# Крок інтервалу: gnuplot -e "step=10" plotTCP_fixed.gpi  (за замовчуванням 1 с)
+if (!exists("step")) step = 1
+
+set xlabel "Time, sec"
+set ylabel "Mbit/sec"
+set grid
+set yrange [0:*]
+set key bottom right
+
+files = system("ls -1 tcp_*.txt")
+phone(f) = substr(f, 5, strlen(f) - 4)
+t0(s) = real(s[1:strstrt(s, "-") - 1])
+t1(s) = real(s[strstrt(s, "-") + 1:])
+full(s) = strstrt(s, "-") > 0 && abs(t1(s) - t0(s) - step) < 0.01
+mbit(v, u) = u eq "Gbits/sec" ? v * 1000 : (u eq "Kbits/sec" ? v / 1000 : v)
+
+plot \
+    for [file in files] file \
+    using (full(strcol(3)) ? t1(strcol(3)) : NaN):(mbit($7, strcol(8))) \
+    every ::6 \
+    title phone(file) \
+    with lines lw 2
+
+if (!exists("out")) pause mouse close
